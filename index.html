@@ -1,338 +1,159 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Caixa do Chefe Trap</title>
-  <style>
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: #f5f6fa;
-      margin: 0;
-      padding: 0 20px;
-      color: #333;
-    }
-    header {
-      text-align: center;
-      padding: 20px 0;
-      background-color: #2f3640;
-      color: #f5f6fa;
-      margin-bottom: 20px;
-      border-radius: 8px;
-    }
-    h1 {
-      margin: 0;
-      font-weight: 700;
-    }
-    .container {
-      max-width: 900px;
-      margin: 0 auto 40px auto;
-      background: #fff;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
-      padding: 20px;
-    }
-    .resumo {
-      display: flex;
-      justify-content: space-around;
-      margin-bottom: 30px;
-    }
-    .resumo div {
-      background: #40739e;
-      color: white;
-      padding: 15px 25px;
-      border-radius: 8px;
-      width: 28%;
-      box-sizing: border-box;
-      text-align: center;
-    }
-    .resumo div span {
-      display: block;
-      font-size: 28px;
-      font-weight: 700;
-      margin-top: 5px;
-    }
-    section {
-      margin-bottom: 30px;
-    }
-    section h2 {
-      border-bottom: 2px solid #40739e;
-      padding-bottom: 8px;
-      margin-bottom: 15px;
-      color: #2f3640;
-    }
-    form {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 15px;
-    }
-    form input, form select {
-      flex: 1;
-      padding: 8px 12px;
-      font-size: 16px;
-      border: 1.5px solid #dcdde1;
-      border-radius: 5px;
-      transition: border-color 0.3s;
-    }
-    form input:focus, form select:focus {
-      border-color: #40739e;
-      outline: none;
-    }
-    form button {
-      background: #44bd32;
-      border: none;
-      color: white;
-      font-weight: 700;
-      padding: 10px 25px;
-      border-radius: 5px;
-      cursor: pointer;
-      transition: background-color 0.3s;
-    }
-    form button:hover {
-      background: #2ecc71;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-    }
-    table th, table td {
-      border: 1px solid #dcdde1;
-      padding: 10px 12px;
-      text-align: left;
-    }
-    table th {
-      background: #40739e;
-      color: white;
-    }
-    .btn-remove {
-      background: #e84118;
-      color: white;
-      border: none;
-      padding: 5px 10px;
-      border-radius: 5px;
-      cursor: pointer;
-      font-weight: 700;
-      transition: background-color 0.3s;
-    }
-    .btn-remove:hover {
-      background: #c23616;
-    }
-    @media (max-width: 600px) {
-      .resumo {
-        flex-direction: column;
-      }
-      .resumo div {
-        width: 100%;
-        margin-bottom: 10px;
-      }
-      form {
-        flex-direction: column;
-      }
-      form input, form select, form button {
-        width: 100%;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Meu Saldo Diário</title>
+<style>
+  html, body { margin:0; padding:0; width:100%; height:100%; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow:hidden; background:#121214; }
+  .fundo-animado { position:fixed; top:0; left:0; width:100%; height:100%; background:linear-gradient(270deg,#1f1f1f,#121214,#1f1f1f); background-size:600% 600%; animation:gradiente 15s ease infinite; z-index:-1; }
+  @keyframes gradiente { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+  .container { width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:20px; box-sizing:border-box; background:rgba(26,26,26,0.95); border-radius:25px; backdrop-filter: blur(15px); overflow-y:auto; }
+  h1 { text-align:center; margin-bottom:15px; font-size:2rem; color:#10b981; text-shadow:0 0 12px #10b981; }
+  .saldo { font-size:3rem; text-align:center; margin-bottom:20px; color:#fff; text-shadow:0 0 15px #2563eb; transition:0.3s; position:relative; }
+  .grid { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:20px; width:100%; }
+  button { flex:1 0 28%; padding:18px; font-size:1.4rem; border:none; border-radius:20px; background:linear-gradient(135deg,#10b981,#059669); color:white; cursor:pointer; transition:0.3s; box-shadow:0 6px 12px rgba(0,0,0,0.5); }
+  button:hover { transform:translateY(-4px) scale(1.08); box-shadow:0 10px 20px rgba(0,0,0,0.6); }
+  .historico { width:100%; background:rgba(39,39,42,0.85); padding:15px; border-radius:20px; max-height:35%; overflow-y:auto; margin-bottom:20px; box-shadow:inset 0 0 15px rgba(0,0,0,0.4); }
+  .dia { margin-bottom:10px; }
+  .valores span { display:inline-block; background:#3f3f46; padding:8px 14px; border-radius:15px; margin-right:5px; margin-bottom:5px; font-weight:bold; box-shadow:0 2px 5px rgba(0,0,0,0.3); transition:0.2s; }
+  .valores span:hover { transform:scale(1.1); box-shadow:0 4px 10px rgba(0,0,0,0.5); }
+  .limpar { display:block; margin:10px auto; padding:14px 30px; text-align:center; border-radius:20px; text-decoration:none; font-size:1.15rem; font-weight:bold; cursor:pointer; box-shadow:0 6px 15px rgba(0,0,0,0.5); transition:0.3s; background:#ef4444; color:white; }
+  .limpar:hover { transform:translateY(-3px) scale(1.05); box-shadow:0 10px 25px rgba(0,0,0,0.6); }
+  .pulo { animation: pulo 0.3s ease forwards; }
+  @keyframes pulo { 0% { transform: translateY(0); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0); } }
+  .animal { position:absolute; bottom:10px; width:50px; height:50px; background:url('https://i.imgur.com/4AiXzf8.png') no-repeat center/contain; animation:animalPulo 1s infinite; }
+  @keyframes animalPulo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+  .apagar-numero { flex:1 0 28%; padding:18px; font-size:1.2rem; border:none; border-radius:20px; background:#f59e0b; color:white; cursor:pointer; transition:0.3s; box-shadow:0 6px 12px rgba(0,0,0,0.5); }
+  .apagar-numero:hover { transform:translateY(-4px) scale(1.08); box-shadow:0 10px 20px rgba(0,0,0,0.6); }
+</style>
 </head>
 <body>
-
-<header>
-  <h1>Caixa do Chefe Trap</h1>
-</header>
-
+<div class="fundo-animado"></div>
 <div class="container">
-
-  <div class="resumo">
-    <div>
-      Entradas<br>
-      <span id="total-entradas">R$ 0,00</span>
-    </div>
-    <div>
-      Saídas<br>
-      <span id="total-saidas">R$ 0,00</span>
-    </div>
-    <div>
-      Saldo<br>
-      <span id="saldo">R$ 0,00</span>
-    </div>
-  </div>
-
-  <section>
-    <h2>Adicionar Entrada / Saída</h2>
-    <form id="form-movimento">
-      <input type="text" id="desc-movimento" placeholder="Descrição" required />
-      <input type="number" id="valor-movimento" placeholder="Valor (ex: 100.00)" step="0.01" min="0.01" required />
-      <select id="tipo-movimento" required>
-        <option value="entrada">Entrada</option>
-        <option value="saida">Saída</option>
-      </select>
-      <button type="submit">Adicionar</button>
-    </form>
-
-    <table id="tabela-movimentos">
-      <thead>
-        <tr>
-          <th>Descrição</th>
-          <th>Valor</th>
-          <th>Tipo</th>
-          <th>Ações</th>
-        </tr>
-      </thead>
-      <tbody>
-        <!-- Movimentos aparecem aqui -->
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2>Dívidas</h2>
-    <form id="form-divida">
-      <input type="text" id="desc-divida" placeholder="Descrição da dívida" required />
-      <input type="number" id="valor-divida" placeholder="Valor da dívida" step="0.01" min="0.01" required />
-      <select id="status-divida" required>
-        <option value="pendente">Pendente</option>
-        <option value="paga">Paga</option>
-      </select>
-      <button type="submit">Adicionar Dívida</button>
-    </form>
-
-    <table id="tabela-dividas">
-      <thead>
-        <tr>
-          <th>Descrição</th>
-          <th>Valor</th>
-          <th>Status</th>
-          <th>Ações</th>
-        </tr>
-      </thead>
-      <tbody>
-        <!-- Dívidas aparecem aqui -->
-      </tbody>
-    </table>
-
-    <div style="margin-top: 15px; font-weight: 700;">
-      Total a Pagar (Pendentes): <span id="total-dividas-pendentes">R$ 0,00</span><br>
-      Total Geral das Dívidas: <span id="total-dividas-geral">R$ 0,00</span>
-    </div>
-  </section>
-
+  <h1>Meu Saldo Diário</h1>
+  <div class="saldo" id="saldo">0</div>
+  <div class="grid" id="numeros"></div>
+  <div class="historico" id="historico"></div>
+  <button class="limpar" id="limparBtn">Apagar Todos os Números de Hoje</button>
+  <div class="animal"></div>
 </div>
-
 <script>
-  function formatarValor(valor) {
-    return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-  }
+const NUMEROS = Array.from({ length: 11 }, (_, i) => i);
+const STORAGE_KEY = 'meu-saldo-dia-a-dia';
+let historico = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+let hoje = new Date().toISOString().split('T')[0];
+let saldo = historico[hoje]?.reduce((a,b)=>a+b,0) || 0;
 
-  let movimentos = JSON.parse(localStorage.getItem('movimentos')) || [];
-  let dividas = JSON.parse(localStorage.getItem('dividas')) || [];
+function atualizarSaldoDisplay() {
+  const saldoDiv = document.getElementById('saldo');
+  saldoDiv.textContent = saldo;
+  saldoDiv.classList.add('pulo');
+  setTimeout(()=>{saldoDiv.classList.remove('pulo');},300);
+  saldoDiv.style.color = '#facc15';
+  setTimeout(()=>{saldoDiv.style.color='#fff';},300);
+}
 
-  function atualizarTela() {
-    const tbodyMovimentos = document.querySelector('#tabela-movimentos tbody');
-    const tbodyDividas = document.querySelector('#tabela-dividas tbody');
-
-    tbodyMovimentos.innerHTML = '';
-    tbodyDividas.innerHTML = '';
-
-    let totalEntradas = 0;
-    let totalSaidas = 0;
-
-    movimentos.forEach((mov, i) => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td>${mov.descricao}</td>
-        <td>${formatarValor(mov.valor)}</td>
-        <td>${mov.tipo === 'entrada' ? 'Entrada' : 'Saída'}</td>
-        <td><button class="btn-remove" onclick="removerMovimento(${i})">Remover</button></td>
-      `;
-      tbodyMovimentos.appendChild(tr);
-
-      if (mov.tipo === 'entrada') totalEntradas += mov.valor;
-      else totalSaidas += mov.valor;
+function atualizarHistoricoDisplay() {
+  const histDiv = document.getElementById('historico');
+  histDiv.innerHTML = '';
+  Object.keys(historico).sort((a,b)=>b.localeCompare(a)).forEach(dia=>{
+    const diaDiv = document.createElement('div');
+    diaDiv.className='dia';
+    const label = document.createElement('div');
+    label.textContent=dia;
+    const valoresDiv=document.createElement('div');
+    valoresDiv.className='valores';
+    historico[dia].forEach((v,index)=>{
+      const span=document.createElement('span');
+      span.textContent='+'+v;
+      span.onclick=()=>{
+        if(confirm('Apagar este número?')){
+          historico[dia].splice(index,1);
+          saldo = historico[hoje]?.reduce((a,b)=>a+b,0) || 0;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(historico));
+          atualizarSaldoDisplay();
+          atualizarHistoricoDisplay();
+        }
+      };
+      valoresDiv.appendChild(span);
     });
-
-    let saldo = totalEntradas - totalSaidas;
-
-    document.getElementById('total-entradas').textContent = formatarValor(totalEntradas);
-    document.getElementById('total-saidas').textContent = formatarValor(totalSaidas);
-    document.getElementById('saldo').textContent = formatarValor(saldo);
-
-    // Dívidas
-    let totalDividasPendentes = 0;
-    let totalDividasGeral = 0;
-
-    dividas.forEach((div, i) => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td>${div.descricao}</td>
-        <td>${formatarValor(div.valor)}</td>
-        <td>${div.status === 'pendente' ? 'Pendente' : 'Paga'}</td>
-        <td><button class="btn-remove" onclick="removerDivida(${i})">Remover</button></td>
-      `;
-      tbodyDividas.appendChild(tr);
-
-      totalDividasGeral += div.valor;
-      if (div.status === 'pendente') totalDividasPendentes += div.valor;
-    });
-
-    document.getElementById('total-dividas-pendentes').textContent = formatarValor(totalDividasPendentes);
-    document.getElementById('total-dividas-geral').textContent = formatarValor(totalDividasGeral);
-
-    localStorage.setItem('movimentos', JSON.stringify(movimentos));
-    localStorage.setItem('dividas', JSON.stringify(dividas));
-  }
-
-  function removerMovimento(index) {
-    if(confirm('Remover esse movimento?')) {
-      movimentos.splice(index, 1);
-      atualizarTela();
-    }
-  }
-
-  function removerDivida(index) {
-    if(confirm('Remover essa dívida?')) {
-      dividas.splice(index, 1);
-      atualizarTela();
-    }
-  }
-
-  document.getElementById('form-movimento').addEventListener('submit', e => {
-    e.preventDefault();
-    const desc = document.getElementById('desc-movimento').value.trim();
-    const val = parseFloat(document.getElementById('valor-movimento').value);
-    const tipo = document.getElementById('tipo-movimento').value;
-
-    if(desc && val > 0) {
-      movimentos.push({ descricao: desc, valor: val, tipo: tipo });
-      document.getElementById('desc-movimento').value = '';
-      document.getElementById('valor-movimento').value = '';
-      document.getElementById('tipo-movimento').value = 'entrada';
-      atualizarTela();
-    } else {
-      alert('Preencha os campos corretamente!');
-    }
+    diaDiv.appendChild(label);
+    diaDiv.appendChild(valoresDiv);
+    histDiv.appendChild(diaDiv);
   });
+}
 
-  document.getElementById('form-divida').addEventListener('submit', e => {
-    e.preventDefault();
-    const desc = document.getElementById('desc-divida').value.trim();
-    const val = parseFloat(document.getElementById('valor-divida').value);
-    const status = document.getElementById('status-divida').value;
+function adicionarValor(v){
+  saldo+=v;
+  if(!historico[hoje]) historico[hoje]=[];
+  historico[hoje].push(v);
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(historico));
+  atualizarSaldoDisplay();
+  atualizarHistoricoDisplay();
+}
 
-    if(desc && val > 0) {
-      dividas.push({ descricao: desc, valor: val, status: status });
-      document.getElementById('desc-divida').value = '';
-      document.getElementById('valor-divida').value = '';
-      document.getElementById('status-divida').value = 'pendente';
-      atualizarTela();
-    } else {
-      alert('Preencha os campos corretamente!');
-    }
+function criarBotoes(){
+  const grid=document.getElementById('numeros');
+  grid.innerHTML='';
+  NUMEROS.forEach(n=>{
+    const btn=document.createElement('button');
+    btn.textContent=n;
+    btn.onclick=()=>adicionarValor(n);
+    grid.appendChild(btn);
   });
+  // Botão de apagar o último número
+  const apagarBtn=document.createElement('button');
+  apagarBtn.textContent='Apagar Último';
+  apagarBtn.className='apagar-numero';
+  apagarBtn.onclick=()=>{
+    if(historico[hoje] && historico[hoje].length>0){
+      historico[hoje].pop();
+      saldo = historico[hoje]?.reduce((a,b)=>a+b,0) || 0;
+      localStorage.setItem(STORAGE_KEY,JSON.stringify(historico));
+      atualizarSaldoDisplay();
+      atualizarHistoricoDisplay();
+    }
+  };
+  grid.appendChild(apagarBtn);
+}
 
-  atualizarTela();
+function verificarMeiaNoite(){
+  setInterval(()=>{
+    const dataAtual=new Date().toISOString().split('T')[0];
+    if(dataAtual!==hoje){
+      hoje=dataAtual;
+      saldo=0;
+      atualizarSaldoDisplay();
+      atualizarHistoricoDisplay();
+      criarBotoes();
+    }
+  },1000*60);
+}
+
+setInterval(()=>{
+  const dados=JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  historico=dados;
+  saldo=historico[hoje]?.reduce((a,b)=>a+b,0) || 0;
+  atualizarSaldoDisplay();
+  atualizarHistoricoDisplay();
+},1000);
+
+criarBotoes();
+atualizarSaldoDisplay();
+atualizarHistoricoDisplay();
+verificarMeiaNoite();
+
+document.getElementById('limparBtn').onclick = function(){
+  if(confirm('Tem certeza que quer apagar todos os números de hoje?')){
+    historico[hoje] = [];
+    saldo = 0;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(historico));
+    atualizarSaldoDisplay();
+    atualizarHistoricoDisplay();
+    criarBotoes();
+  }
+};
 </script>
-
 </body>
 </html>
